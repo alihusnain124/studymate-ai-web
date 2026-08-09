@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Light tokens (default) ---------- */
+:root {
+  --radius: 0.75rem;
+
+  /* Fixed brand panel — deliberately not theme-adaptive, same true black in
+     both light and dark mode (used by the auth hero panel). */
+  --brand: #0a0a0a;
+  --brand-foreground: #fafafa;
+  --brand-accent: #d1a250;
+  --brand-accent-foreground: #1a1200;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+
+  --primary: #0a0a0a;
+  --primary-foreground: #fafafa;
+
+  --secondary: #f2f2f2;
+  --secondary-foreground: #0a0a0a;
+
+  --muted: #f2f2f2;
+  --muted-foreground: #6b6b6b;
+
+  --accent: #b8863a;
+  --accent-foreground: #1a1200;
+
+  --destructive: #b3402c;
+  --destructive-foreground: #fdf4ef;
+
+  --border: #e4e4e4;
+  --input: #e4e4e4;
+  --ring: #b8863a;
+
+  --success: #1c7a4e;
+  --warning: #a3690c;
+}
+
+/* ---------- Dark tokens (default look for this product) ---------- */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+
+  --card: #141414;
+  --card-foreground: #fafafa;
+
+  --popover: #141414;
+  --popover-foreground: #fafafa;
+
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+
+  --secondary: #1e1e1e;
+  --secondary-foreground: #fafafa;
+
+  --muted: #191919;
+  --muted-foreground: #a3a3a3;
+
+  --accent: #d1a250;
+  --accent-foreground: #1a1200;
+
+  --destructive: #e2705a;
+  --destructive-foreground: #1a0805;
+
+  --border: rgba(250, 250, 250, 0.12);
+  --input: rgba(250, 250, 250, 0.16);
+  --ring: #d1a250;
+
+  --success: #4fbf7d;
+  --warning: #d1a742;
+}
+
+/* Forces the light token set on a subtree regardless of the .dark class on
+   <html> — used for the auth form panel, which stays white/black-text even
+   though the rest of the product is dark-first. */
+.force-light {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #fafafa;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f2f2f2;
+  --muted-foreground: #6b6b6b;
+  --accent: #b8863a;
+  --accent-foreground: #1a1200;
+  --destructive: #b3402c;
+  --destructive-foreground: #fdf4ef;
+  --border: #e4e4e4;
+  --input: #e4e4e4;
+  --ring: #b8863a;
+  --success: #1c7a4e;
+  --warning: #a3690c;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-foreground: var(--brand-accent-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 0.35rem);
+  --radius-md: calc(var(--radius) - 0.2rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.35rem);
+
+  --font-display: var(--font-sora), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
