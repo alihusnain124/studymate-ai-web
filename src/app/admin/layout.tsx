@@ -51,9 +51,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-              <GraduationCap className="size-4.5" />
-            </span>
+            <GraduationCap className="size-6 text-foreground" />
             <span className="font-display text-base font-bold tracking-tight">
               StudyMate AI <span className="text-muted-foreground">Admin</span>
             </span>

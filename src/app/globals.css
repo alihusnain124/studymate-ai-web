@@ -10,8 +10,8 @@
      both light and dark mode (used by the auth hero panel). */
   --brand: #0a0a0a;
   --brand-foreground: #fafafa;
-  --brand-accent: #d1a250;
-  --brand-accent-foreground: #1a1200;
+  --brand-accent: #fafafa;
+  --brand-accent-foreground: #0a0a0a;
 
   --background: #ffffff;
   --foreground: #0a0a0a;
@@ -31,15 +31,15 @@
   --muted: #f2f2f2;
   --muted-foreground: #6b6b6b;
 
-  --accent: #b8863a;
-  --accent-foreground: #1a1200;
+  --accent: #404040;
+  --accent-foreground: #ffffff;
 
   --destructive: #b3402c;
   --destructive-foreground: #fdf4ef;
 
   --border: #e4e4e4;
   --input: #e4e4e4;
-  --ring: #b8863a;
+  --ring: #404040;
 
   --success: #1c7a4e;
   --warning: #a3690c;
@@ -65,15 +65,15 @@
   --muted: #191919;
   --muted-foreground: #a3a3a3;
 
-  --accent: #d1a250;
-  --accent-foreground: #1a1200;
+  --accent: #d4d4d4;
+  --accent-foreground: #0a0a0a;
 
   --destructive: #e2705a;
   --destructive-foreground: #1a0805;
 
   --border: rgba(250, 250, 250, 0.12);
   --input: rgba(250, 250, 250, 0.16);
-  --ring: #d1a250;
+  --ring: #d4d4d4;
 
   --success: #4fbf7d;
   --warning: #d1a742;
@@ -95,13 +95,13 @@
   --secondary-foreground: #0a0a0a;
   --muted: #f2f2f2;
   --muted-foreground: #6b6b6b;
-  --accent: #b8863a;
-  --accent-foreground: #1a1200;
+  --accent: #404040;
+  --accent-foreground: #ffffff;
   --destructive: #b3402c;
   --destructive-foreground: #fdf4ef;
   --border: #e4e4e4;
   --input: #e4e4e4;
-  --ring: #b8863a;
+  --ring: #404040;
   --success: #1c7a4e;
   --warning: #a3690c;
   background: var(--background);
@@ -143,6 +143,10 @@
   --font-display: var(--font-sora), ui-sans-serif, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.8s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
 }
 
 * {
@@ -180,4 +184,42 @@ body {
 }
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-float {
+    animation: none !important;
+  }
 }

@@ -33,9 +33,7 @@ export function AuthShell({
       {/* Hero panel — fixed navy brand surface, not theme-adaptive */}
       <div className="relative hidden overflow-hidden bg-brand text-brand-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
         <Link href="/" className="relative flex items-center gap-2.5">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-brand-accent text-brand-accent-foreground">
-            <GraduationCap className="size-5" />
-          </span>
+          <GraduationCap className="size-7 text-brand-foreground" />
           <span className="font-display text-lg font-bold tracking-tight">
             StudyMate AI
           </span>
@@ -73,9 +71,7 @@ export function AuthShell({
             href="/"
             className="mb-8 flex items-center justify-center gap-2 lg:hidden"
           >
-            <span className="flex size-9 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-              <GraduationCap className="size-5" />
-            </span>
+            <GraduationCap className="size-6 text-foreground" />
             <span className="font-display text-lg font-bold tracking-tight">
               StudyMate AI
             </span>

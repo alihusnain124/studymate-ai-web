@@ -116,9 +116,7 @@ export default function DashboardPage() {
       <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-accent text-accent-foreground shadow-sm">
-              <GraduationCap className="size-5" />
-            </span>
+            <GraduationCap className="size-6 text-foreground" />
             <span className="font-display text-base font-bold tracking-tight">StudyMate AI</span>
           </div>
           <div className="flex items-center gap-3">
