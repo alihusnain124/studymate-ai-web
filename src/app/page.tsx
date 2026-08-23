@@ -1,348 +1,423 @@
 import Link from "next/link";
 import {
-  ArrowRight,
+  ArrowUpRight,
+  Check,
   FileCheck2,
-  GraduationCap,
-  ListChecks,
-  MessageCircleMore,
+  MessagesSquare,
+  ScanLine,
   ShieldCheck,
   Sparkles,
   Users,
 } from "lucide-react";
+import { Footer } from "@/components/footer";
+import { Reveal } from "@/components/reveal";
+import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Footer } from "@/components/footer";
+import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "How it works", href: "#how-it-works" },
   { label: "Features", href: "#features" },
-  { label: "Destinations", href: "#destinations" },
+  { label: "For consultants", href: "#consultants" },
   { label: "FAQ", href: "#faq" },
 ];
 
-const STATS = [
-  { value: "5", label: "Destination countries" },
-  { value: "12k+", label: "Documents reviewed" },
-  { value: "98%", label: "Checklist accuracy" },
-  { value: "24/7", label: "AI assistant uptime" },
-];
-
-const DESTINATIONS = [
-  { flag: "🇬🇧", name: "United Kingdom" },
-  { flag: "🇨🇦", name: "Canada" },
-  { flag: "🇦🇺", name: "Australia" },
-  { flag: "🇺🇸", name: "United States" },
-  { flag: "🇩🇪", name: "Germany" },
-];
-
-const HOW_IT_WORKS = [
+const STEPS = [
   {
-    title: "Tell us your plan",
-    description: "Pick your country, university, program, and intake — takes under two minutes.",
+    number: "01",
+    title: "Tell us where you're headed",
+    body: "Country, university, program, degree level, intake. Ninety seconds, no account required to look around.",
   },
   {
-    title: "Get your checklist",
-    description:
-      "A personalized document checklist for your exact application, grounded in official sources.",
+    number: "02",
+    title: "Get the checklist for your case",
+    body: "Requirements differ by degree level and destination. A master's needs referees and a degree certificate; a bachelor's doesn't.",
   },
   {
-    title: "Upload & review",
-    description: "Upload your documents and get AI-assisted review before anything is missing.",
+    number: "03",
+    title: "Upload and get read back",
+    body: "Every file is checked the moment it lands: is it the right document, is it legible, is the test score still valid.",
   },
   {
-    title: "Stay application-ready",
-    description: "Track your readiness in one place, with your consultant if you have one.",
+    number: "04",
+    title: "Hand it to your consultant",
+    body: "They see the same file you do, approve or send back with a note, and answer in the same thread.",
   },
 ];
 
 const FEATURES = [
   {
-    icon: MessageCircleMore,
-    title: "AI study-abroad assistant",
-    description:
-      "Ask about proof of funds, IELTS requirements, or what's still missing — answered for your specific application, not generic advice.",
-  },
-  {
-    icon: ListChecks,
-    title: "Smart document checklist",
-    description:
-      "Application and visa documents laid out clearly, with status for each: complete, missing, or needs review.",
-  },
-  {
     icon: FileCheck2,
-    title: "AI document review",
-    description:
-      "Upload a document and get a pass/warning/fail read before you submit — assistance, not official immigration advice.",
+    title: "A checklist that knows your program",
+    body: "Ten document slots, each marked required or optional based on your degree level and destination — not a generic list.",
+  },
+  {
+    icon: ScanLine,
+    title: "Document review on upload",
+    body: "Blank score sections, expired test dates, a bank statement uploaded as a passport — caught before your consultant ever opens it.",
+  },
+  {
+    icon: Sparkles,
+    title: "An assistant that read your file",
+    body: "Ask what's missing and it answers from your actual application: your country, your program, your outstanding documents.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "One thread with your consultant",
+    body: "Messages live on the application, not in a mailbox. Rejections come with a reason attached to the document.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Readiness you can trust",
+    body: "An upload counts half; approval counts it in full. The percentage moves only when something real changed.",
   },
   {
     icon: Users,
-    title: "Consultant dashboard",
-    description:
-      "Consultants track every student's progress, missing documents, and AI conversations from one view.",
+    title: "Built for both sides",
+    body: "Students see one clear next step. Consultants see every student, every application, and what's waiting on them.",
   },
+];
+
+const CHECKLIST_PREVIEW = [
+  { label: "Passport", state: "Approved" },
+  { label: "Academic transcript", state: "In review" },
+  { label: "English test score", state: "2 issues" },
+  { label: "Statement of purpose", state: "Missing" },
+  { label: "Proof of funds", state: "Missing" },
+];
+
+const CONSULTANT_POINTS = [
+  "Every assigned application in one list, sorted by what needs you",
+  "Approve or reject a document with a note the student actually sees",
+  "Invite students by email — they land in your workspace already linked",
+  "Unread counts per thread, so nothing sits for three days",
 ];
 
 const FAQS = [
   {
-    q: "Is this official immigration advice?",
-    a: "No. StudyMate AI assists with preparation and organization. Requirements are grounded in official sources with a last-verified date, but you should always confirm with the relevant visa authority or your university.",
+    question: "Is this immigration advice?",
+    answer:
+      "No. It's preparation support — checklists, document checks and drafting help. Visa rules change and depend on your nationality, so anything binding should be confirmed with the embassy or the university's admissions office.",
   },
   {
-    q: "Which countries are supported?",
-    a: "UK, Canada, Australia, the United States, and Germany today, with more destinations being added.",
+    question: "What happens to my passport and bank statements?",
+    answer:
+      "They're stored against your application and visible to you, the consultant assigned to that application, and platform admins. Nobody else on the platform can open another student's file.",
   },
   {
-    q: "Can my consultant see my application?",
-    a: "Only if you're working with one on the platform — consultant access is scoped to the students assigned to them.",
+    question: "Can I use it without a consultant?",
+    answer:
+      "Yes. Self-managed applications get the same checklist, the same document review and the same assistant. You can attach a consultant later without redoing anything.",
+  },
+  {
+    question: "How accurate is the document review?",
+    answer:
+      "It's a first pass, and it says so. It reads what's visible in the file and flags mismatches, expiry dates and missing sections. A human consultant still makes the call on every document.",
   },
 ];
 
 export default function LandingPage() {
   return (
-    <>
-      <main className="flex-1 bg-background">
-        <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
-            <div className="flex items-center gap-2">
-              <GraduationCap className="size-6 text-foreground" />
-              <span className="font-display text-base font-bold tracking-tight">
-                StudyMate AI
-              </span>
-            </div>
+    <div className="flex min-h-screen flex-col">
+      {/* ---- Nav ---- */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-6 lg:px-10">
+          <Link href="/" className="flex items-baseline gap-2">
+            <span className="font-display text-xl leading-none tracking-tight">StudyMate</span>
+            <span className="text-[10px] tracking-[0.14em] text-muted-foreground uppercase">AI</span>
+          </Link>
 
-            <div className="hidden items-center gap-8 md:flex">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="group relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {link.label}
-                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
-                </a>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Link href="/login" className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}>
-                Log in
-              </Link>
-              <Link href="/register" className={cn(buttonVariants({ size: "sm" }))}>
-                Get started
-              </Link>
-            </div>
-          </div>
-        </nav>
-
-        {/* Hero */}
-        <section className="relative w-full overflow-hidden border-b border-border">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,color-mix(in_oklab,var(--accent)_18%,transparent),transparent_60%)]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]"
-          />
-          <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-6 px-6 py-24 text-center sm:py-32">
-            <Badge
-              variant="outline"
-              className="animate-fade-up gap-2 px-3 py-1 [animation-delay:0ms]"
-            >
-              <span className="size-1.5 animate-float rounded-full bg-success" />
-              Now supporting 5 destinations
-            </Badge>
-
-            <h1 className="max-w-3xl animate-fade-up text-balance font-display text-4xl font-bold tracking-tight [animation-delay:80ms] sm:text-6xl">
-              Your AI-powered guide to studying abroad.
-            </h1>
-
-            <p className="max-w-xl animate-fade-up text-balance text-muted-foreground [animation-delay:160ms] sm:text-lg">
-              Know exactly what you need, prepare your documents, and stay application-ready — for
-              the specific university and visa you&apos;re applying for.
-            </p>
-
-            <div className="mt-2 flex animate-fade-up flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
-              <Link href="/register" className={cn(buttonVariants({ size: "lg" }))}>
-                Start Your Application
-                <ArrowRight className="size-4" />
-              </Link>
+          <nav className="hidden items-center gap-8 md:flex">
+            {NAV_LINKS.map((link) => (
               <a
-                href="#how-it-works"
-                className={cn(buttonVariants({ size: "lg", variant: "outline" }))}
+                key={link.href}
+                href={link.href}
+                className="text-[13.5px] text-muted-foreground transition-colors hover:text-foreground"
               >
-                Explore How It Works
+                {link.label}
               </a>
-            </div>
-          </div>
-        </section>
+            ))}
+          </nav>
 
-        {/* Stats band — full-width black/white contrast */}
-        <section className="w-full bg-brand text-brand-foreground">
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-6 py-14 sm:grid-cols-4">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                  {stat.value}
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="size-8" />
+            <Link
+              href="/login"
+              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden sm:inline-flex")}
+            >
+              Log in
+            </Link>
+            <Link href="/register" className={cn(buttonVariants({ size: "sm" }))}>
+              Get started
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        {/* ---- Hero ---- */}
+        <section className="border-b border-border">
+          <div className="mx-auto grid w-full max-w-[1400px] gap-14 px-6 py-20 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:px-10 lg:py-28">
+            <div>
+              <p className="eyebrow animate-fade-up">Study abroad, without the guesswork</p>
+              <h1 className="animate-fade-up mt-5 max-w-2xl font-display text-[2.75rem] leading-[1.05] tracking-tight text-balance [animation-delay:60ms] sm:text-6xl">
+                Know exactly what your application still needs.
+              </h1>
+              <p className="animate-fade-up mt-6 max-w-lg text-[15px] leading-relaxed text-muted-foreground [animation-delay:120ms]">
+                A checklist built for your program, documents read the moment you upload them, and
+                one thread with the consultant handling your case. From first choice to submitted.
+              </p>
+
+              <div className="animate-fade-up mt-9 flex flex-wrap gap-3 [animation-delay:180ms]">
+                <Link href="/register" className={cn(buttonVariants({ size: "lg" }))}>
+                  Start your application
+                </Link>
+                <a
+                  href="#how-it-works"
+                  className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+                >
+                  See how it works
+                </a>
+              </div>
+
+              <dl className="animate-fade-up mt-14 grid max-w-lg grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border [animation-delay:240ms]">
+                {[
+                  ["10", "document slots tracked"],
+                  ["4", "roles in one workspace"],
+                  ["1", "thread per application"],
+                ].map(([value, label]) => (
+                  <div key={label} className="bg-background px-4 py-4">
+                    <dt className="font-display text-2xl tabular-nums">{value}</dt>
+                    <dd className="mt-1 text-xs leading-snug text-muted-foreground">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {/* Product preview, built from the real primitives */}
+            <div className="animate-fade-up relative [animation-delay:300ms]">
+              <div className="dotted pointer-events-none absolute -inset-6 -z-10 opacity-50" />
+              <div className="rounded-xl border border-border bg-card">
+                <div className="flex items-center justify-between border-b border-border px-5 py-4">
+                  <div>
+                    <p className="eyebrow">Readiness</p>
+                    <p className="mt-1.5 font-display text-3xl tabular-nums">44%</p>
+                  </div>
+                  <Badge variant="outline">Document review</Badge>
                 </div>
-                <div className="mt-1 text-xs text-brand-foreground/60 sm:text-sm">
-                  {stat.label}
+
+                <div className="px-5 py-4">
+                  <Progress value={44} />
+                  <ul className="mt-5 divide-y divide-border">
+                    {CHECKLIST_PREVIEW.map((item) => (
+                      <li key={item.label} className="flex items-center justify-between py-3">
+                        <span className="flex items-center gap-2.5 text-sm">
+                          <span
+                            className={cn(
+                              "size-1.5 rounded-full",
+                              item.state === "Approved"
+                                ? "bg-success"
+                                : item.state === "In review"
+                                  ? "bg-warning"
+                                  : item.state === "2 issues"
+                                    ? "bg-destructive"
+                                    : "bg-border-strong",
+                            )}
+                          />
+                          {item.label}
+                        </span>
+                        <span className="text-xs text-muted-foreground">{item.state}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="flex items-start gap-3 border-t border-border px-5 py-4">
+                  <Sparkles className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    <span className="font-medium text-foreground">AI review:</span> the English test
+                    report is missing its Writing score and the test date is more than two years
+                    old.
+                  </p>
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* How it works */}
-        <section id="how-it-works" className="w-full px-6 py-20">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="mb-10 text-center">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                How it works
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                From destination to document-ready
-              </h2>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {HOW_IT_WORKS.map((step, i) => (
-                <div key={step.title} className="relative">
-                  <div className="mb-3 font-display text-2xl font-bold text-accent/40">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <h3 className="font-semibold">{step.title}</h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground">{step.description}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
 
-        <Separator />
+        {/* ---- How it works ---- */}
+        <section id="how-it-works" className="border-b border-border">
+          <div className="mx-auto w-full max-w-[1400px] px-6 py-20 lg:px-10 lg:py-24">
+            <div className="grid gap-12 lg:grid-cols-[380px_minmax(0,1fr)]">
+              <div>
+                <p className="eyebrow">How it works</p>
+                <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
+                  Four steps, and none of them is &ldquo;search a forum&rdquo;.
+                </h2>
+              </div>
 
-        {/* Features */}
-        <section id="features" className="w-full bg-card px-6 py-20">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="mb-10 text-center">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                The workspace
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                Application, checklist, documents, and AI — in one place
-              </h2>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURES.map(({ icon: Icon, title, description }) => (
-                <Card key={title} className="group flex min-h-70 flex-col">
-                  <CardHeader className="p-8 pb-3">
-                    <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-accent/15 text-accent transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                      <Icon className="size-6" />
+              <div>
+                {STEPS.map((step, index) => (
+                  <Reveal key={step.number} delay={index * 70}>
+                    <div className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 border-t border-border py-7 last:border-b">
+                      <span className="font-mono text-xs text-muted-foreground">{step.number}</span>
+                      <div>
+                        <h3 className="text-[15px] font-medium">{step.title}</h3>
+                        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                          {step.body}
+                        </p>
+                      </div>
                     </div>
-                    <CardTitle className="text-xl">{title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-8 pt-0">
-                    <p className="text-sm text-muted-foreground">{description}</p>
-                  </CardContent>
-                </Card>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- Features ---- */}
+        <section id="features" className="border-b border-border">
+          <div className="mx-auto w-full max-w-[1400px] px-6 py-20 lg:px-10 lg:py-24">
+            <p className="eyebrow">What you get</p>
+            <h2 className="mt-4 max-w-2xl font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
+              Everything the process actually requires, in one workspace.
+            </h2>
+
+            <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURES.map((feature, index) => (
+                <Reveal key={feature.title} delay={index * 50} className="bg-background">
+                  <div className="h-full p-7">
+                    <feature.icon className="size-4.5 text-muted-foreground" />
+                    <h3 className="mt-5 text-[15px] font-medium">{feature.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {feature.body}
+                    </p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        <Separator />
-
-        {/* Destinations */}
-        <section id="destinations" className="w-full px-6 py-20">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="mb-10 text-center">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                Supported destinations
+        {/* ---- Consultants ---- */}
+        <section id="consultants" className="border-b border-border">
+          <div className="mx-auto grid w-full max-w-[1400px] gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:px-10 lg:py-24">
+            <div>
+              <p className="eyebrow">For consultants and agencies</p>
+              <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
+                Stop chasing documents over WhatsApp.
+              </h2>
+              <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+                Every student you invite arrives with their file already structured. You review what
+                they upload, not what they remembered to send.
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                Wherever you&apos;re applying
+
+              <ul className="mt-9 flex flex-col gap-3">
+                {CONSULTANT_POINTS.map((point) => (
+                  <li key={point} className="flex gap-3 text-sm">
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent" />
+                    <span className="text-muted-foreground">{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href="/register"
+                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "mt-9")}
+              >
+                Create a consultant account
+                <ArrowUpRight className="size-4" />
+              </Link>
+            </div>
+
+            <div className="rounded-xl border border-border bg-card">
+              <div className="border-b border-border px-5 py-4">
+                <p className="eyebrow">My students</p>
+              </div>
+              <ul className="divide-y divide-border">
+                {[
+                  ["Ahmed Khan", "Germany · Master's", 44, "2 unread"],
+                  ["Layla Haq", "Canada · Bachelor's", 88, null],
+                  ["Marco Silva", "Australia · PhD", 12, "1 unread"],
+                ].map(([name, meta, readiness, unread]) => (
+                  <li key={name as string} className="flex items-center gap-4 px-5 py-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium">{name}</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">{meta}</p>
+                    </div>
+                    <div className="hidden w-28 items-center gap-2 sm:flex">
+                      <Progress value={readiness as number} />
+                      <span className="text-xs tabular-nums text-muted-foreground">
+                        {readiness as number}%
+                      </span>
+                    </div>
+                    {unread ? (
+                      <Badge variant="destructive">{unread as string}</Badge>
+                    ) : (
+                      <Badge variant="success">Clear</Badge>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- FAQ ---- */}
+        <section id="faq" className="border-b border-border">
+          <div className="mx-auto grid w-full max-w-[1400px] gap-12 px-6 py-20 lg:grid-cols-[380px_minmax(0,1fr)] lg:px-10 lg:py-24">
+            <div>
+              <p className="eyebrow">Questions</p>
+              <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight sm:text-4xl">
+                Straight answers.
               </h2>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {DESTINATIONS.map((d) => (
-                <div
-                  key={d.name}
-                  className="flex items-center gap-2.5 rounded-full border border-border bg-card px-5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
-                >
-                  <span className="text-lg">{d.flag}</span>
-                  <span className="text-sm font-medium">{d.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* Trust — full-width white contrast band */}
-        <section className="force-light w-full border-y border-border">
-          <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-6 py-20 text-center">
-            <ShieldCheck className="mx-auto size-8 text-accent" />
-            <h2 className="mt-4 font-display text-2xl font-bold tracking-tight">
-              Grounded in verified sources
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Every requirement StudyMate AI shows you is tied to an official source and a
-              last-verified date — never invented, always checkable. AI assistance, not a
-              substitute for official immigration advice.
-            </p>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="w-full px-6 py-20">
-          <div className="mx-auto w-full max-w-2xl">
-            <h2 className="text-center font-display text-2xl font-bold tracking-tight">
-              Frequently asked questions
-            </h2>
-            <div className="mt-8 flex flex-col gap-6">
+            <div>
               {FAQS.map((faq) => (
-                <div key={faq.q}>
-                  <h3 className="font-semibold">{faq.q}</h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground">{faq.a}</p>
-                </div>
+                <details
+                  key={faq.question}
+                  className="group border-t border-border py-6 last:border-b"
+                >
+                  <summary className="flex cursor-pointer items-center justify-between gap-6 text-[15px] font-medium list-none">
+                    {faq.question}
+                    <span className="text-muted-foreground transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                    {faq.answer}
+                  </p>
+                </details>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="relative w-full overflow-hidden border-t border-border bg-brand text-brand-foreground">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_bottom,color-mix(in_oklab,var(--brand-accent)_18%,transparent),transparent_60%)]"
-          />
-          <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-6 py-20 text-center">
-            <span className="flex size-11 animate-float items-center justify-center rounded-full bg-brand-accent text-brand-accent-foreground">
-              <Sparkles className="size-5" />
-            </span>
-            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Ready to get application-ready?
-            </h2>
-            <p className="max-w-md text-balance text-brand-foreground/70">
-              Join students preparing for the UK, Canada, Australia, the US, and Germany with a
-              clear, checked, AI-guided checklist.
-            </p>
+        {/* ---- CTA ---- */}
+        <section className="bg-foreground text-background">
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start gap-8 px-6 py-20 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+            <div>
+              <h2 className="max-w-xl font-display text-3xl leading-tight tracking-tight text-balance sm:text-4xl">
+                Find out what your application is missing.
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed opacity-70">
+                Free to start. No consultant required — attach one whenever you want.
+              </p>
+            </div>
             <Link
               href="/register"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "bg-brand-accent text-brand-accent-foreground hover:opacity-90",
-              )}
+              className="inline-flex h-11 items-center rounded-lg bg-background px-6 text-sm font-medium text-foreground transition-opacity hover:opacity-90"
             >
-              Start Your Application
-              <ArrowRight className="size-4" />
+              Start your application
             </Link>
           </div>
         </section>
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Briefcase, GraduationCap, User } from "lucide-react";
 import { toast } from "sonner";
@@ -62,7 +63,7 @@ function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       {invitationToken ? (
-        <div className="rounded-lg bg-accent/10 px-3.5 py-2.5 text-sm text-foreground">
+        <div className="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-[13px] leading-relaxed text-muted-foreground">
           You&apos;ve been invited to work with a consultant — create your student account to
           continue.
         </div>
@@ -74,8 +75,8 @@ function RegisterForm() {
             className={cn(
               "flex flex-col items-center gap-1.5 rounded-lg border px-3 py-3 text-sm transition-colors",
               role === "student"
-                ? "border-accent bg-accent/10 text-foreground"
-                : "border-border text-muted-foreground hover:bg-secondary",
+                ? "border-foreground bg-secondary/60 text-foreground"
+                : "border-border text-muted-foreground hover:border-border-strong",
             )}
           >
             <GraduationCap className="size-5" />
@@ -87,8 +88,8 @@ function RegisterForm() {
             className={cn(
               "flex flex-col items-center gap-1.5 rounded-lg border px-3 py-3 text-sm transition-colors",
               role === "consultant"
-                ? "border-accent bg-accent/10 text-foreground"
-                : "border-border text-muted-foreground hover:bg-secondary",
+                ? "border-foreground bg-secondary/60 text-foreground"
+                : "border-border text-muted-foreground hover:border-border-strong",
             )}
           >
             <Briefcase className="size-5" />
@@ -142,6 +143,18 @@ function RegisterForm() {
         Create account
         {status !== "loading" && <ArrowRight className="size-4" />}
       </Button>
+
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        By creating an account you agree to our{" "}
+        <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
@@ -149,11 +162,19 @@ function RegisterForm() {
 export default function RegisterPage() {
   return (
     <AuthShell
-      tab="register"
-      heroTitle="Start your study-abroad journey."
-      heroSubtitle="Tell us where you're headed and we'll build your personalized checklist from day one."
+      eyebrow="Get started"
+      heroTitle="Know exactly what your application still needs."
+      heroSubtitle="A checklist built for your degree and destination, reviewed as you upload."
       title="Create your account"
       subtitle="Free to get started"
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link href="/login" className="font-medium text-foreground underline underline-offset-4">
+            Log in
+          </Link>
+        </>
+      }
     >
       <Suspense fallback={<Spinner className="mx-auto" />}>
         <RegisterForm />

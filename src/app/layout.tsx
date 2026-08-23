@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
-import { AlertCircle, AlertTriangle, CheckCircle2, Info } from "lucide-react";
-import { Toaster } from "sonner";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { StoreProvider } from "@/store/provider";
+import { AppToaster } from "@/components/app-toaster";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-const fontDisplay = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-});
-
+// One family for the whole product — display sizes are a weight and tracking
+// treatment of the same face, never a second typeface.
 const fontSans = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 const fontMono = JetBrains_Mono({
@@ -22,9 +19,9 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "StudyMate AI — Your AI-Powered Guide to Studying Abroad",
+  title: "StudyMate AI — Your study-abroad application, handled",
   description:
-    "Know exactly what you need, prepare your documents, and stay application-ready — an AI-powered study-abroad application workspace.",
+    "Track every document, get AI answers on visas and deadlines, and stay in sync with your consultant — one workspace from first choice to final submission.",
 };
 
 export default function RootLayout({
@@ -35,39 +32,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`dark ${fontSans.variable} ${fontMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Applies the saved theme before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <StoreProvider>{children}</StoreProvider>
-        <Toaster
-          theme="dark"
-          position="top-right"
-          icons={{
-            success: <CheckCircle2 className="size-4" />,
-            error: <AlertCircle className="size-4" />,
-            warning: <AlertTriangle className="size-4" />,
-            info: <Info className="size-4" />,
-          }}
-          toastOptions={{
-            unstyled: false,
-            classNames: {
-              toast:
-                "!rounded-xl !border !border-border !bg-card !text-card-foreground !shadow-lg !font-sans",
-              title: "!text-sm !font-medium",
-              description: "!text-muted-foreground",
-              actionButton: "!rounded-md !bg-accent !text-accent-foreground",
-              cancelButton:
-                "!rounded-md !bg-secondary !text-secondary-foreground",
-              closeButton:
-                "!border-border !bg-secondary !text-muted-foreground",
-              success: "!border-success/30 !bg-success/10 !text-success",
-              error:
-                "!border-destructive/30 !bg-destructive/10 !text-destructive",
-              warning: "!border-warning/30 !bg-warning/10 !text-warning",
-              info: "!border-accent/30 !bg-accent/10 !text-accent",
-            },
-          }}
-        />
+        <AppToaster />
       </body>
     </html>
   );

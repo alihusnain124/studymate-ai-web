@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 const GUEST_ONLY_PATHS = ["/", "/login", "/register"];
-const PROTECTED_PREFIXES = ["/dashboard", "/onboarding"];
+const PROTECTED_PREFIXES = ["/dashboard", "/onboarding", "/profile"];
 
 // Route guard: gates on the presence of the httpOnly refresh_token cookie
 // set by the API on login. This is a UX-level redirect only — every
@@ -27,5 +27,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/login", "/register", "/dashboard/:path*", "/onboarding/:path*"],
+  matcher: ["/", "/login", "/register", "/dashboard/:path*", "/onboarding/:path*", "/profile/:path*"],
 };

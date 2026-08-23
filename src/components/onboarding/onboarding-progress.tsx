@@ -1,33 +1,39 @@
-import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface OnboardingProgressProps {
+/**
+ * A hairline step rail — numbered, with the current step named. Reads as a
+ * progress indicator without becoming decoration.
+ */
+export function OnboardingProgress({
+  steps,
+  currentStep,
+}: {
   steps: readonly string[];
   currentStep: number;
-}
-
-export function OnboardingProgress({ steps, currentStep }: OnboardingProgressProps) {
+}) {
   return (
-    <div className="mb-8 flex items-center justify-center gap-2">
-      {steps.map((label, i) => (
-        <div key={label} className="flex items-center gap-2">
-          <div
+    <div className="mb-10">
+      <div className="flex items-baseline justify-between">
+        <p className="eyebrow">
+          Step {currentStep + 1} of {steps.length}
+        </p>
+        <p className="text-[13px] text-muted-foreground">{steps[currentStep]}</p>
+      </div>
+      <div className="mt-3 flex gap-1.5">
+        {steps.map((label, index) => (
+          <span
+            key={label}
             className={cn(
-              "flex size-7 items-center justify-center rounded-full text-xs font-semibold transition-colors",
-              i < currentStep
-                ? "bg-success text-white"
-                : i === currentStep
-                  ? "bg-accent text-accent-foreground"
-                  : "bg-secondary text-muted-foreground",
+              "h-0.5 flex-1 rounded-full transition-colors duration-300",
+              index < currentStep
+                ? "bg-accent"
+                : index === currentStep
+                  ? "bg-foreground"
+                  : "bg-border",
             )}
-          >
-            {i < currentStep ? <Check className="size-3.5" /> : i + 1}
-          </div>
-          {i < steps.length - 1 && (
-            <div className={cn("h-px w-6", i < currentStep ? "bg-success" : "bg-border")} />
-          )}
-        </div>
-      ))}
+          />
+        ))}
+      </div>
     </div>
   );
 }

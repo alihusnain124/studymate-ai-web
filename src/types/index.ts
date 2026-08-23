@@ -27,12 +27,92 @@ export enum ApplicationStatus {
   COMPLETED = "completed",
 }
 
+export enum Gender {
+  MALE = "male",
+  FEMALE = "female",
+  OTHER = "other",
+  PREFER_NOT_TO_SAY = "prefer_not_to_say",
+}
+
+export const GENDER_LABELS: Record<Gender, string> = {
+  [Gender.MALE]: "Male",
+  [Gender.FEMALE]: "Female",
+  [Gender.OTHER]: "Other",
+  [Gender.PREFER_NOT_TO_SAY]: "Prefer not to say",
+};
+
+export enum MaritalStatus {
+  SINGLE = "single",
+  MARRIED = "married",
+  OTHER = "other",
+}
+
+export const MARITAL_STATUS_LABELS: Record<MaritalStatus, string> = {
+  [MaritalStatus.SINGLE]: "Single",
+  [MaritalStatus.MARRIED]: "Married",
+  [MaritalStatus.OTHER]: "Other",
+};
+
 export interface AuthUser {
   id: string;
   email: string;
   fullName: string;
   role: UserRole;
   isEmailVerified: boolean;
+  /** False until the personal-details onboarding step has been submitted. */
+  isOnboarded: boolean;
+  avatarUrl: string | null;
+}
+
+/** The personal details a student fills in during onboarding. */
+export interface StudentProfileDetails {
+  id: string;
+  userId: string;
+  phone: string | null;
+  dateOfBirth: string | null;
+  fatherName: string | null;
+  motherName: string | null;
+  gender: Gender | null;
+  maritalStatus: MaritalStatus | null;
+  nationality: string | null;
+  cnic: string | null;
+  passportNumber: string | null;
+  passportExpiry: string | null;
+  address: string | null;
+  city: string | null;
+  highestQualification: string | null;
+  emergencyContactName: string | null;
+  emergencyContactPhone: string | null;
+}
+
+/** The consultant counterpart: personal identity plus practice details. */
+export interface ConsultantProfileDetails {
+  id: string;
+  userId: string;
+  agencyName: string | null;
+  phone: string | null;
+  title: string | null;
+  bio: string | null;
+  rating: string | null;
+  isAvailable: boolean;
+  fatherName: string | null;
+  gender: Gender | null;
+  dateOfBirth: string | null;
+  nationality: string | null;
+  cnic: string | null;
+  passportNumber: string | null;
+  officeAddress: string | null;
+  city: string | null;
+  licenseNumber: string | null;
+  yearsOfExperience: number | null;
+  websiteUrl: string | null;
+  countries?: Country[];
+}
+
+export interface MyProfile {
+  user: AuthUser;
+  studentProfile: StudentProfileDetails | null;
+  consultantProfile: ConsultantProfileDetails | null;
 }
 
 export interface Country {
@@ -150,3 +230,133 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
   [ApplicationStatus.SUBMITTED]: "Submitted",
   [ApplicationStatus.COMPLETED]: "Completed",
 };
+
+export enum DocumentType {
+  PASSPORT = "passport",
+  ACADEMIC_TRANSCRIPT = "academic_transcript",
+  DEGREE_CERTIFICATE = "degree_certificate",
+  ENGLISH_TEST = "english_test",
+  STATEMENT_OF_PURPOSE = "statement_of_purpose",
+  RECOMMENDATION_LETTER = "recommendation_letter",
+  CV = "cv",
+  FINANCIAL_PROOF = "financial_proof",
+  PASSPORT_PHOTO = "passport_photo",
+  OTHER = "other",
+}
+
+export enum DocumentStatus {
+  UPLOADED = "uploaded",
+  UNDER_REVIEW = "under_review",
+  APPROVED = "approved",
+  REJECTED = "rejected",
+}
+
+export enum AiReviewStatus {
+  PENDING = "pending",
+  PROCESSING = "processing",
+  COMPLETED = "completed",
+  FAILED = "failed",
+  SKIPPED = "skipped",
+}
+
+export interface AiReviewIssue {
+  severity: "info" | "warning" | "error";
+  message: string;
+}
+
+export interface ApplicationDocument {
+  id: string;
+  applicationId: string;
+  uploadedById: string | null;
+  type: DocumentType;
+  originalName: string;
+  storedName: string;
+  url: string;
+  mimeType: string;
+  sizeBytes: number;
+  status: DocumentStatus;
+  reviewNotes: string | null;
+  aiReviewStatus: AiReviewStatus;
+  aiSummary: string | null;
+  aiIssues: AiReviewIssue[] | null;
+  aiReviewedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ChecklistItem {
+  type: DocumentType;
+  label: string;
+  description: string;
+  required: boolean;
+  documents: ApplicationDocument[];
+  status: DocumentStatus | null;
+}
+
+export interface Checklist {
+  applicationId: string;
+  items: ChecklistItem[];
+  completedRequired: number;
+  totalRequired: number;
+  readinessPercentage: number;
+  applicationStatus: ApplicationStatus;
+}
+
+export const DOCUMENT_STATUS_LABELS: Record<DocumentStatus, string> = {
+  [DocumentStatus.UPLOADED]: "Uploaded",
+  [DocumentStatus.UNDER_REVIEW]: "Under review",
+  [DocumentStatus.APPROVED]: "Approved",
+  [DocumentStatus.REJECTED]: "Rejected",
+};
+
+export const DOCUMENT_ACCEPT = "application/pdf,image/png,image/jpeg,image/webp";
+export const DOCUMENT_MAX_SIZE_BYTES = 10 * 1024 * 1024;
+
+export enum ChatRole {
+  USER = "user",
+  ASSISTANT = "assistant",
+}
+
+export interface ChatMessage {
+  id: string;
+  conversationId: string;
+  role: ChatRole;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Conversation {
+  id: string;
+  userId: string;
+  applicationId: string | null;
+  title: string;
+  lastMessageAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  messages?: ChatMessage[];
+}
+
+export interface MessageSender {
+  id: string;
+  fullName: string;
+  email: string;
+  role: UserRole;
+  avatarUrl: string | null;
+}
+
+export interface ApplicationMessage {
+  id: string;
+  applicationId: string;
+  senderId: string;
+  sender: MessageSender;
+  content: string;
+  readAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface UnreadCount {
+  applicationId: string;
+  unread: number;
+}

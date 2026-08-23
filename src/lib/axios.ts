@@ -2,6 +2,10 @@ import axios, { type AxiosRequestConfig } from "axios";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
 
+// The API mounts uploaded files (e.g. avatars) outside the /api/v1 prefix,
+// directly off the server origin — this is that origin, for building <img> URLs.
+export const API_ORIGIN = new URL(BASE_URL).origin;
+
 // Every response from the NestJS API is wrapped in a
 // { statusCode, message, data } envelope by the global ResponseInterceptor.
 interface ResponseEnvelope<T> {

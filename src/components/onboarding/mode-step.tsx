@@ -38,23 +38,21 @@ export function OnboardingModeStep({ value, onSelect }: OnboardingModeStepProps)
           type="button"
           onClick={() => onSelect(mode)}
           className={cn(
-            "flex flex-col items-start gap-3 rounded-2xl border p-6 text-left transition-colors",
+            "flex flex-col items-start gap-3 rounded-xl border p-5 text-left transition-colors",
             value === mode
-              ? "border-accent bg-accent/10"
-              : "border-border hover:bg-secondary",
+              ? "border-foreground bg-secondary/60"
+              : "border-border hover:border-border-strong",
           )}
         >
-          <span
+          <Icon
             className={cn(
-              "flex size-10 items-center justify-center rounded-xl",
-              value === mode ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground",
+              "size-4.5",
+              value === mode ? "text-foreground" : "text-muted-foreground",
             )}
-          >
-            <Icon className="size-5" />
-          </span>
+          />
           <div>
-            <p className="font-display text-base font-semibold">{title}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+            <p className="text-sm font-medium">{title}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{description}</p>
           </div>
         </button>
       ))}

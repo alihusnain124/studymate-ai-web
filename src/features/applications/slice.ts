@@ -1,7 +1,14 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, isAnyOf } from "@reduxjs/toolkit";
 import type { Application } from "@/types";
 import type { AsyncStatus } from "@/store/thunk-helpers";
 import { assignConsultant, createApplication, fetchApplications } from "./thunk";
+import {
+  deleteDocument,
+  fetchChecklist,
+  requestDocumentReview,
+  updateDocumentStatus,
+  uploadDocument,
+} from "@/features/documents/thunk";
 
 export interface ApplicationsState {
   items: Application[];
@@ -41,7 +48,25 @@ const applicationsSlice = createSlice({
         if (index !== -1) {
           state.items[index] = action.payload;
         }
-      });
+      })
+      // Uploading or reviewing a document recomputes readiness and can move the
+      // application's status — mirror that here so the dashboard stays honest.
+      .addMatcher(
+        isAnyOf(
+          fetchChecklist.fulfilled,
+          uploadDocument.fulfilled,
+          updateDocumentStatus.fulfilled,
+          deleteDocument.fulfilled,
+          requestDocumentReview.fulfilled,
+        ),
+        (state, action) => {
+          const application = state.items.find((app) => app.id === action.payload.applicationId);
+          if (application) {
+            application.readinessPercentage = action.payload.readinessPercentage;
+            application.status = action.payload.applicationStatus;
+          }
+        },
+      );
   },
 });
 

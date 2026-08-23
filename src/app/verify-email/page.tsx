@@ -57,8 +57,9 @@ function VerifyEmailStatus() {
 export default function VerifyEmailPage() {
   return (
     <AuthShell
+      eyebrow="Security"
       heroTitle="One quick step."
-      heroSubtitle="Verifying your email keeps your application and documents secure."
+      heroSubtitle="Verifying your email keeps your passport scans and financial documents yours alone."
       title="Email verification"
       subtitle=""
       footer={

@@ -24,6 +24,8 @@ export interface SessionResponse {
 }
 
 export const authApi = {
+  // Credentials only — the profile picture and personal details are collected
+  // in onboarding, once the account exists.
   register: (payload: RegisterPayload) => apiClient.post<AuthUser>("/auth/register", payload),
   /** Step 1: password check — server emails a 6-digit code. */
   login: (payload: LoginPayload) =>

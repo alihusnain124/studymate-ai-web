@@ -31,24 +31,34 @@ function ResetPasswordForm() {
       return;
     }
     setStatus("loading");
-    const result = await dispatch(resetPassword({ token, newPassword: parsed.data.newPassword }));
+    const result = await dispatch(
+      resetPassword({ token, newPassword: parsed.data.newPassword }),
+    );
     if (resetPassword.fulfilled.match(result)) {
       setStatus("done");
     } else if (resetPassword.rejected.match(result)) {
-      toast.error(result.error.message ?? "That link is invalid or has expired.");
+      toast.error(
+        result.error.message ?? "That link is invalid or has expired.",
+      );
       setStatus("idle");
     }
   }
 
   useEffect(() => {
     if (!token) {
-      toast.error("This reset link is missing its token. Request a new one from the forgot-password page.");
+      toast.error(
+        "This reset link is missing its token. Request a new one from the forgot-password page.",
+      );
     }
   }, [token]);
 
   if (!token) {
     return (
-      <Button size="lg" className="w-full" onClick={() => router.push("/forgot-password")}>
+      <Button
+        size="lg"
+        className="w-full"
+        onClick={() => router.push("/forgot-password")}
+      >
         Request a new link
       </Button>
     );
@@ -58,8 +68,14 @@ function ResetPasswordForm() {
     return (
       <div className="flex flex-col items-center gap-3 py-4 text-center">
         <CheckCircle2 className="size-10 text-success" />
-        <p className="text-sm text-muted-foreground">Your password has been updated.</p>
-        <Button size="lg" className="mt-2 w-full" onClick={() => router.push("/login")}>
+        <p className="text-sm text-muted-foreground">
+          Your password has been updated.
+        </p>
+        <Button
+          size="lg"
+          className="mt-2 w-full"
+          onClick={() => router.push("/login")}
+        >
           Go to login
         </Button>
       </div>
@@ -79,7 +95,12 @@ function ResetPasswordForm() {
           placeholder="At least 8 characters"
         />
       </div>
-      <Button type="submit" size="lg" disabled={status === "loading"} className="mt-2">
+      <Button
+        type="submit"
+        size="lg"
+        disabled={status === "loading"}
+        className="mt-2"
+      >
         {status === "loading" && <Spinner />}
         Update password
       </Button>
@@ -90,8 +111,9 @@ function ResetPasswordForm() {
 export default function ResetPasswordPage() {
   return (
     <AuthShell
-      heroTitle="Almost there."
-      heroSubtitle="Choose a new password and you'll be right back in your workspace."
+      eyebrow="Account recovery"
+      heroTitle="Pick a new password."
+      heroSubtitle="Choose something you haven't used elsewhere — this account holds your identity documents."
       title="Set a new password"
       subtitle="Choose something you haven't used before"
       footer={

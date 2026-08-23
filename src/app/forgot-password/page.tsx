@@ -29,7 +29,9 @@ export default function ForgotPasswordPage() {
     setStatus("loading");
     const result = await dispatch(forgotPassword(parsed.data.email));
     if (forgotPassword.rejected.match(result)) {
-      toast.error(result.error.message ?? "Something went wrong. Please try again.");
+      toast.error(
+        result.error.message ?? "Something went wrong. Please try again.",
+      );
       setStatus("idle");
       return;
     }
@@ -38,8 +40,9 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthShell
-      heroTitle="Forgot your password?"
-      heroSubtitle="It happens. We'll get you a reset link and you'll be back on track in a minute."
+      eyebrow="Account recovery"
+      heroTitle="Locked out is a two-minute problem."
+      heroSubtitle="We'll email you a reset link. Your documents and progress stay exactly where they were."
       title="Reset your password"
       subtitle="We'll email you a link to choose a new one"
       footer={
@@ -52,8 +55,8 @@ export default function ForgotPasswordPage() {
         <div className="flex flex-col items-center gap-3 py-4 text-center">
           <CheckCircle2 className="size-10 text-success" />
           <p className="text-sm text-muted-foreground">
-            If <span className="font-medium text-foreground">{email}</span> is registered,
-            a reset link is on its way.
+            If <span className="font-medium text-foreground">{email}</span> is
+            registered, a reset link is on its way.
           </p>
         </div>
       ) : (
@@ -68,7 +71,12 @@ export default function ForgotPasswordPage() {
               placeholder="you@example.com"
             />
           </div>
-          <Button type="submit" size="lg" disabled={status === "loading"} className="mt-2">
+          <Button
+            type="submit"
+            size="lg"
+            disabled={status === "loading"}
+            className="mt-2"
+          >
             {status === "loading" && <Spinner />}
             Send reset link
           </Button>

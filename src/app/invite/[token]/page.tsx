@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { CheckCircle2, GraduationCap, MailWarning, Users } from "lucide-react";
+import { CheckCircle2, MailWarning, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,11 +43,11 @@ export default function InvitePage() {
     <main className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
       <div className="w-full max-w-md">
         <Card>
-          <CardHeader className="items-center text-center">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
-              <GraduationCap className="size-6" />
-            </span>
-            <CardTitle className="mt-3 text-xl">You&apos;ve been invited</CardTitle>
+          <CardHeader>
+            <p className="eyebrow">Invitation</p>
+            <CardTitle className="mt-1 font-display text-xl">
+              You&apos;ve been invited
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {status === "loading" && !invitation ? (
@@ -75,8 +75,8 @@ export default function InvitePage() {
                 </Link>
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-4 py-4 text-center">
-                <Users className="size-8 text-accent" />
+              <div className="flex flex-col items-center gap-4 py-2 text-center">
+                <Users className="size-5 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">
                   <span className="font-medium text-foreground">{invitation.consultantName}</span>{" "}
                   would like to help manage your study-abroad application on StudyMate AI.

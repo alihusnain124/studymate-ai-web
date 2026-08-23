@@ -1,9 +1,9 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MailCheck } from "lucide-react";
+import { ArrowRight, MailCheck } from "lucide-react";
 import { toast } from "sonner";
 import { AuthShell } from "@/components/auth-shell";
 import { EmailInput } from "@/components/email-input";
@@ -19,11 +19,27 @@ import { firstIssueMessage } from "@/lib/validation";
 
 function PasswordStep() {
   const dispatch = useAppDispatch();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const { status } = useAppSelector((state) => state.auth);
-  const justRegistered = useSearchParams().get("registered") === "1";
+  const justRegistered = searchParams.get("registered") === "1";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  useEffect(() => {
+    if (!justRegistered) return;
+
+    toast.success("Account created — log in to continue.");
+
+    // Drop the flag from the URL once it's been shown. This step remounts when
+    // the OTP step resolves, and a lingering ?registered=1 would announce a new
+    // account again on a plain sign-in.
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("registered");
+    const query = params.toString();
+    router.replace(query ? `/login?${query}` : "/login", { scroll: false });
+  }, [justRegistered, router, searchParams]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,13 +56,6 @@ function PasswordStep() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      {justRegistered && (
-        <div className="flex items-center gap-2 rounded-lg bg-success/10 px-3.5 py-2.5 text-sm text-success">
-          <CheckCircle2 className="size-4 shrink-0" />
-          Account created — log in to continue.
-        </div>
-      )}
-
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="email">Email</Label>
         <EmailInput
@@ -62,8 +71,11 @@ function PasswordStep() {
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <Label htmlFor="password">Password</Label>
-          <Link href="/forgot-password" className="text-xs text-accent hover:underline">
-            Don&apos;t remember your password?
+          <Link
+            href="/forgot-password"
+            className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          >
+            Forgot password?
           </Link>
         </div>
         <PasswordInput
@@ -120,7 +132,7 @@ function OtpStep({ email }: { email: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="flex items-center gap-2 rounded-lg bg-secondary px-3.5 py-2.5 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-[13px] text-muted-foreground">
         <MailCheck className="size-4 shrink-0" />
         Code sent to <span className="font-medium text-foreground">{email}</span>
       </div>
@@ -135,7 +147,7 @@ function OtpStep({ email }: { email: string }) {
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
           placeholder="000000"
-          className="text-center font-mono text-lg tracking-[0.5em]"
+          className="h-12 text-center font-mono text-lg tracking-[0.55em]"
         />
       </div>
 
@@ -147,7 +159,7 @@ function OtpStep({ email }: { email: string }) {
       <button
         type="button"
         onClick={handleResend}
-        className="text-center text-xs text-accent hover:underline"
+        className="text-center text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
       >
         {resent ? "Code resent — check your inbox" : "Didn't get it? Resend code"}
       </button>
@@ -163,11 +175,19 @@ function LoginFlow() {
 export default function LoginPage() {
   return (
     <AuthShell
-      tab="login"
-      heroTitle="Welcome back to your study-abroad workspace."
-      heroSubtitle="Pick up where you left off — your checklist, documents, and AI assistant are waiting."
+      eyebrow="Welcome back"
+      heroTitle="Every document, deadline and question in one place."
+      heroSubtitle="Your checklist, your consultant and an assistant that has actually read your file."
       title="Log in"
-      subtitle="Enter your details to continue"
+      subtitle="Enter your details to continue."
+      footer={
+        <>
+          Don&apos;t have an account?{" "}
+          <Link href="/register" className="font-medium text-foreground underline underline-offset-4">
+            Sign up
+          </Link>
+        </>
+      }
     >
       <Suspense fallback={<Spinner className="mx-auto" />}>
         <LoginFlow />
